@@ -8,13 +8,13 @@ interface ContactSectionProps {
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) => {
-  const [copiedKey, setCopiedKey] = useState<"email" | "phone" | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const handleCopy = async (value: string, key: "email" | "phone") => {
+  const handleCopyEmail = async (value: string) => {
     try {
       await navigator.clipboard.writeText(value);
-      setCopiedKey(key);
-      window.setTimeout(() => setCopiedKey(null), 1600);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 1600);
     } catch {
       // Fallback ignored gracefully
     }
@@ -73,11 +73,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
               </a>
               <button
                 type="button"
-                onClick={() => handleCopy(CONTACT_INFO.email, "email")}
+                onClick={() => handleCopyEmail(CONTACT_INFO.email)}
                 aria-label="Copy email address"
                 className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
               >
-                {copiedKey === "email" ? (
+                {copiedEmail ? (
                   <Check className="h-3.5 w-3.5 text-[#23883D]" />
                 ) : (
                   <Copy className="h-3.5 w-3.5" />
@@ -88,27 +88,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
 
           <div>
             <p className="font-display text-xs font-bold tracking-[0.06em] text-[var(--ink-soft)] uppercase">
-              PHONE
+              GITHUB
             </p>
             <div className="mt-1.5 flex items-center gap-2">
               <a
-                href={CONTACT_INFO.phoneHref}
-                className="font-mono-num text-[15px] font-bold text-[var(--ink)] hover:text-[#C61515] dark:hover:text-[#ff786e] transition-colors"
+                href={CONTACT_INFO.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[15px] font-bold text-[var(--ink)] hover:text-[#C61515] dark:hover:text-[#ff786e] transition-colors truncate"
               >
-                {CONTACT_INFO.phone}
+                {CONTACT_INFO.github}
               </a>
-              <button
-                type="button"
-                onClick={() => handleCopy(CONTACT_INFO.phone, "phone")}
-                aria-label="Copy phone number"
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
-              >
-                {copiedKey === "phone" ? (
-                  <Check className="h-3.5 w-3.5 text-[#23883D]" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" />
-                )}
-              </button>
             </div>
           </div>
 

@@ -476,9 +476,6 @@ export const DoorRoomShowcase: React.FC<DoorRoomShowcaseProps> = ({
                 </AnimatePresence>
               </motion.div>
             </section>
-
-            {/* Independent Separate Games & Interactive Experiments Section */}
-            <FeaturedGamesSection showHeading />
           </div>
         ) : (
           /* Dedicated Game Development Door Page */

@@ -235,6 +235,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     description:
       "A platform bringing useful digital tools together in one place.",
     year: "2026",
+    url: "https://alltoolsbase.vercel.app",
+    hostLabel: "alltoolsbase.vercel.app",
     accent: "#4f463c",
     surfaceTint: "#f4f1ec",
     iconLabel: "T",
@@ -421,9 +423,9 @@ export const DOORS_DATA: DoorCategory[] = [
 
 export const CONTACT_INFO = {
   email: "aaryaraj01234@gmail.com",
-  phone: "+91 9955397654",
-  phoneHref: "tel:+919955397654",
-  instagram: "@aarya00456",
-  instagramBadge: "@AARYA00456",
-  instagramUrl: "https://instagram.com/aarya00456",
+  github: "github.com/aaryxtech",
+  githubUrl: "https://github.com/aaryxtech",
+  instagram: "@aaryxx.z",
+  instagramBadge: "@AARYXX.Z",
+  instagramUrl: "https://instagram.com/aaryxx.z",
 };

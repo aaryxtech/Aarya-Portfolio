@@ -191,10 +191,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
             </button>
 
-            {/* Stat 3: 1 GAME (launches playable mini-game!) */}
+            {/* Stat 3: 1 GAME (redirects to doors section) */}
             <button
               type="button"
-              onClick={onPlayGame}
+              onClick={onSeeProjects}
               className="flex items-center gap-4 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D91E18] rounded-xl pr-2"
             >
               <div className="stud-disc h-14 w-14 rounded-full flex items-center justify-center shrink-0 text-[var(--ink)] transition-transform duration-200 group-hover:scale-105 group-hover:rotate-12">
