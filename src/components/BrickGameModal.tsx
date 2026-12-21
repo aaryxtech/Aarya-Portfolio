@@ -194,7 +194,7 @@ export const BrickGameModal: React.FC<BrickGameModalProps> = ({ open, onClose })
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/65 backdrop-blur-sm p-4"
         >
           <motion.div
             role="dialog"

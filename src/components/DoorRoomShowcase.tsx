@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, Play, Wind } from "lucide-react";
 import { type DoorCategory, type ProjectItem } from "../data/portfolioData";
@@ -12,118 +12,30 @@ interface DoorRoomShowcaseProps {
 }
 
 /**
- * Title-case 3D glossy red studded brick headline matching the attached
- * "App Development" showcase screenshot exactly.
+ * Zero-flicker glossy red 3D studded display title matching the attached
+ * "App Development" showcase screenshot without SVG bounding-box jumps.
  */
 const StuddedRoomTitle: React.FC<{ text: string }> = ({ text }) => {
-  const uid = useId().replace(/:/g, "");
-  const textRef = useRef<SVGTextElement>(null);
-  const [viewBox, setViewBox] = useState<string>(
-    `0 0 ${Math.max(text.length * 42 + 24, 480)} 104`
-  );
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const el = textRef.current;
-      if (!el) return;
-      try {
-        const bbox = el.getBBox();
-        if (bbox.width > 0) {
-          const padX = 12;
-          const width = Math.ceil(bbox.width + padX * 2 + 8);
-          setViewBox(`${Math.floor(bbox.x - padX)} 4 ${width} 102`);
-        }
-      } catch {
-        // Fallback keeps estimated viewBox
-      }
-    };
-
-    measure();
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(measure);
-    }
-  }, [text]);
-
   return (
-    <div className="inline-block max-w-full" role="heading" aria-level={2}>
-      <svg
-        viewBox={viewBox}
-        className="h-10 sm:h-14 md:h-[4.35rem] lg:h-[5rem] w-auto max-w-full overflow-visible block"
-        aria-label={text}
+    <h1 className="relative inline-block max-w-full font-display font-black tracking-[-0.025em] leading-[1.08] text-[2rem] sm:text-[2.75rem] md:text-[3.25rem] lg:text-[3.9rem] select-text">
+      {/* Extruded 3D dark-red brick depth layer */}
+      <span className="studded-brick-depth block text-[#b0100f]">
+        {text}
+      </span>
+      {/* Glossy red LEGO stud-patterned face */}
+      <span
+        aria-hidden="true"
+        className="studded-brick-text pointer-events-none select-none absolute inset-0 block"
       >
-        <defs>
-          <pattern
-            id={`stud-pat-${uid}`}
-            width="15"
-            height="15"
-            patternUnits="userSpaceOnUse"
-          >
-            <rect width="15" height="15" fill="#d31b16" />
-            <circle cx="8.2" cy="8.8" r="4.5" fill="#8f0c0a" fillOpacity="0.68" />
-            <circle
-              cx="7.5"
-              cy="7.5"
-              r="4.3"
-              fill="#eb2d24"
-              stroke="#ff857b"
-              strokeWidth="0.65"
-              strokeOpacity="0.55"
-            />
-            <circle cx="6.1" cy="6.1" r="1.7" fill="#ffb8b1" fillOpacity="0.42" />
-          </pattern>
-          <filter id={`title-sh-${uid}`} x="-8%" y="-15%" width="120%" height="145%">
-            <feDropShadow dx="3" dy="8" stdDeviation="3.8" floodColor="#69120b" floodOpacity="0.28" />
-          </filter>
-        </defs>
-
-        <g filter={`url(#title-sh-${uid})`}>
-          {/* Extruded dark-red 3D depth layers */}
-          <text
-            x="6"
-            y="82"
-            fontFamily="Outfit, ui-sans-serif, system-ui, sans-serif"
-            fontSize="74"
-            fontWeight="900"
-            letterSpacing="-1.4"
-            fill="#7f0909"
-          >
-            {text}
-          </text>
-          <text
-            x="3"
-            y="79"
-            fontFamily="Outfit, ui-sans-serif, system-ui, sans-serif"
-            fontSize="74"
-            fontWeight="900"
-            letterSpacing="-1.4"
-            fill="#a50e0d"
-          >
-            {text}
-          </text>
-          {/* Main red LEGO stud-patterned face */}
-          <text
-            ref={textRef}
-            x="0"
-            y="76"
-            fontFamily="Outfit, ui-sans-serif, system-ui, sans-serif"
-            fontSize="74"
-            fontWeight="900"
-            letterSpacing="-1.4"
-            fill={`url(#stud-pat-${uid})`}
-            stroke="#b61210"
-            strokeWidth="1.2"
-          >
-            {text}
-          </text>
-        </g>
-      </svg>
-    </div>
+        {text}
+      </span>
+    </h1>
   );
 };
 
 /**
- * Right-side peeking dark device mockup matching the tilted iPhone frame
- * cropped cleanly along the bottom of the card in the reference screenshot.
+ * Right-side peeking dark device mockup cropped cleanly at the card's bottom edge,
+ * tailored to each door's projects.
  */
 const ProjectDeviceMockup: React.FC<{
   project: ProjectItem;
@@ -131,9 +43,8 @@ const ProjectDeviceMockup: React.FC<{
 }> = ({ project, onPlayGame }) => {
   if (project.mockup === "windwards") {
     return (
-      <div className="relative h-full min-h-[220px] flex items-end justify-center lg:justify-end pr-2 sm:pr-6 pt-6 overflow-hidden">
-        <div className="w-[240px] sm:w-[290px] translate-y-4 rotate-[-1.5deg] rounded-t-[20px] border-[5px] border-b-0 border-[#1b1b1e] bg-[#16181c] shadow-[0_24px_45px_-12px_rgba(20,15,10,0.45)] overflow-hidden">
-          {/* Minimal browser chrome */}
+      <div className="relative h-full min-h-[230px] lg:min-h-[300px] flex items-end justify-center lg:justify-end px-5 lg:pr-10 pt-6 overflow-hidden">
+        <div className="w-full max-w-[295px] translate-y-4 rotate-[-1.5deg] rounded-t-[20px] border-[5px] border-b-0 border-[#1b1b1e] bg-[#16181c] shadow-[0_24px_45px_-12px_rgba(20,15,10,0.45)] overflow-hidden">
           <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-white/10 bg-[#1f2127]">
             <div className="flex items-center gap-1.5" aria-hidden="true">
               <span className="h-2 w-2 rounded-full bg-white/25" />
@@ -144,8 +55,7 @@ const ProjectDeviceMockup: React.FC<{
               browser game · 2026
             </span>
           </div>
-          {/* Clean minimal browser-game viewport */}
-          <div className="h-[220px] bg-gradient-to-b from-[#1e262b] via-[#263437] to-[#1a2224] flex flex-col items-center justify-center px-5 text-center">
+          <div className="h-[225px] bg-gradient-to-b from-[#1e262b] via-[#263437] to-[#1a2224] flex flex-col items-center justify-center px-5 text-center">
             <div className="h-11 w-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-[#c7e2cf] mb-3">
               <Wind className="h-5 w-5" strokeWidth={1.8} />
             </div>
@@ -163,21 +73,13 @@ const ProjectDeviceMockup: React.FC<{
 
   if (project.mockup === "brick-stack") {
     return (
-      <div className="relative h-full min-h-[220px] flex items-end justify-center lg:justify-end pr-2 sm:pr-6 pt-6 overflow-hidden">
-        <div
+      <div className="relative h-full min-h-[240px] lg:min-h-[300px] flex items-end justify-center lg:justify-end px-5 lg:pr-10 pt-6 overflow-hidden">
+        <button
+          type="button"
           onClick={onPlayGame}
-          role="button"
-          tabIndex={0}
           aria-label="Play Brick Stack Studio"
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              onPlayGame();
-            }
-          }}
-          className="group/phone cursor-pointer w-[212px] sm:w-[228px] translate-y-4 rotate-[-1.5deg] rounded-t-[34px] border-[6px] border-b-0 border-[#1c1c1e] bg-[#141416] shadow-[0_24px_45px_-12px_rgba(20,15,10,0.48)] overflow-hidden transition-transform duration-300 hover:translate-y-1"
+          className="group/phone text-left cursor-pointer w-[224px] sm:w-[240px] translate-y-4 rotate-[-1.8deg] rounded-t-[36px] border-[6px] border-b-0 border-[#1c1c1e] bg-[#141416] shadow-[0_24px_45px_-12px_rgba(20,15,10,0.48)] overflow-hidden transition-transform duration-300 hover:translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D91E18]"
         >
-          {/* Phone status bar + dynamic island */}
           <div className="flex items-center justify-between px-4 pt-2.5 pb-1 text-[9px] font-semibold text-white/75">
             <span>9:41</span>
             <span className="h-3.5 w-14 rounded-full bg-black" />
@@ -188,8 +90,7 @@ const ProjectDeviceMockup: React.FC<{
             <div className="font-display text-sm font-extrabold text-white">
               Brick Stack
             </div>
-            {/* Mini brick tower visual */}
-            <div className="mt-4 h-[140px] rounded-xl bg-[#1f1b19] border border-white/10 p-3 flex flex-col justify-end items-center gap-1 relative overflow-hidden">
+            <div className="mt-4 h-[155px] rounded-xl bg-[#1f1b19] border border-white/10 p-3 flex flex-col justify-end items-center gap-1 relative overflow-hidden">
               <div className="h-4 w-16 rounded-[3px] bg-[#2fa34b] self-end mr-3 opacity-90 transition-transform duration-300 group-hover/phone:-translate-x-2" />
               <div className="h-4 w-24 rounded-[3px] bg-[#ffbe0b]" />
               <div className="h-4 w-28 rounded-[3px] bg-[#203F6E]" />
@@ -197,36 +98,32 @@ const ProjectDeviceMockup: React.FC<{
               <div className="h-4 w-36 rounded-[3px] bg-[#be7326]" />
             </div>
           </div>
-        </div>
+        </button>
       </div>
     );
   }
 
-  // Dark iPhone mockup closely matching the attached screenshot composition
   const isEstate = project.mockup === "web-estate";
   const isFolio = project.mockup === "folio";
 
   return (
-    <div className="relative h-full min-h-[220px] flex items-end justify-center lg:justify-end pr-2 sm:pr-6 pt-6 overflow-hidden">
-      <div className="w-[214px] sm:w-[232px] translate-y-5 rotate-[-1.8deg] rounded-t-[36px] border-[6px] border-b-0 border-[#1c1c1e] bg-[#161618] shadow-[0_24px_45px_-12px_rgba(20,15,10,0.48)] overflow-hidden">
-        {/* Status bar */}
+    <div className="relative h-full min-h-[240px] lg:min-h-[300px] flex items-end justify-center lg:justify-end px-5 lg:pr-10 pt-6 overflow-hidden">
+      <div className="w-[224px] sm:w-[242px] translate-y-5 rotate-[-1.8deg] rounded-t-[36px] border-[6px] border-b-0 border-[#1c1c1e] bg-[#161618] shadow-[0_24px_45px_-12px_rgba(20,15,10,0.48)] overflow-hidden">
         <div className="flex items-center justify-between px-4 pt-2.5 pb-1.5 text-[9px] font-semibold text-white/80">
           <span>9:41</span>
           <span className="h-3.5 w-14 rounded-full bg-black" />
-          <span className="inline-flex gap-0.5">
+          <span className="inline-flex gap-0.5" aria-hidden="true">
             <span className="h-1.5 w-2.5 rounded-[1px] bg-white/75" />
           </span>
         </div>
 
-        {/* App chrome header */}
         <div className="flex items-center justify-between px-4 py-1 text-[9px] text-white/60">
-          <span>Back</span>
-          <span className="rounded-full bg-white/10 px-2 py-0.5 text-white/90 font-semibold">
+          <span>Cancel</span>
+          <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-white/90 font-semibold">
             Save
           </span>
         </div>
 
-        {/* Authentic screen preview inside dark phone */}
         <div className="px-4 pt-1 pb-6 space-y-2.5 text-white">
           <div className="font-display text-sm font-bold tracking-tight">
             {isEstate
@@ -264,7 +161,6 @@ const ProjectDeviceMockup: React.FC<{
             </div>
           </div>
 
-          {/* Subtle dark keypad strip echoing the attached screenshot bottom */}
           <div className="grid grid-cols-3 gap-1 pt-2 opacity-65">
             {["1", "2", "3", "4", "5", "6"].map((n) => (
               <div
@@ -281,86 +177,75 @@ const ProjectDeviceMockup: React.FC<{
   );
 };
 
+/**
+ * Dedicated full-page room showcase view rendered cleanly at the top level of App.tsx
+ * (no navbar bleed-through, no nested scroll container, zero body overflow lock glitches).
+ */
 export const DoorRoomShowcase: React.FC<DoorRoomShowcaseProps> = ({
   door,
   onBack,
   onPlayGame,
 }) => {
   useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onBack();
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [onBack]);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [door.id, onBack]);
 
   return (
     <motion.div
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${door.fullTitle} showcase`}
-      initial={{ opacity: 0, scale: 0.72 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.84 }}
-      transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-0 z-50 overflow-y-auto overflow-x-clip brick-wall text-[var(--ink)]"
+      key={door.id}
+      initial={{ opacity: 0, scale: 0.96, y: 18 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.98, y: -12 }}
+      transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+      className="relative z-20 min-h-screen flex flex-col justify-between"
     >
-      {/* Continuous cream studded LEGO baseplate overlay matching the attached screenshot */}
-      <div
-        aria-hidden="true"
-        className="brick-wall-studs fixed inset-0 pointer-events-none z-0 opacity-95"
-      />
-
-      {/* Main Room Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1140px] px-5 sm:px-10 lg:px-12 pt-12 sm:pt-16 pb-28 sm:pb-32">
-        {/* Title Row: Red 3D Studded Headline flanked by Yellow 1x2 Bricks */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+      {/* Main Room Page Content */}
+      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-10 lg:px-12 pt-10 sm:pt-14 md:pt-16 pb-32 sm:pb-36 pr-12 sm:pr-16">
+        {/* Title Row: Red 3D Studded Headline flanked tightly by Yellow 1x2 Bricks */}
+        <motion.header
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
+          transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1], delay: 0.06 }}
         >
-          <div className="flex items-center gap-2.5 sm:gap-4">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3.5">
             <YellowBrickBurst
               side="left"
               className="hidden sm:flex shrink-0 scale-75 md:scale-90"
             />
-            <div className="min-w-0">
-              <StuddedRoomTitle text={door.fullTitle} />
-            </div>
+            <StuddedRoomTitle text={door.fullTitle} />
             <YellowBrickBurst
               side="right"
               className="hidden sm:flex shrink-0 scale-75 md:scale-90"
             />
           </div>
 
-          <p className="mt-3 sm:mt-4 sm:pl-14 max-w-[560px] text-[15px] sm:text-[17px] leading-[1.6] font-medium text-[var(--ink-muted)]">
+          <p className="mt-3 sm:mt-4 sm:pl-14 max-w-[580px] text-[15px] sm:text-[17px] leading-[1.6] font-medium text-[var(--ink-muted)]">
             {door.roomIntro}
           </p>
-        </motion.div>
+        </motion.header>
 
-        {/* Large Sleek Rounded Showcase Cards matching the attached screenshot */}
+        {/* Sleek Rounded Cream Showcase Cards */}
         <div className="mt-10 sm:mt-12 space-y-8 sm:space-y-10">
           {door.projects.map((project, idx) => (
             <motion.article
               key={project.id}
-              initial={{ opacity: 0, y: 26 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.48,
+                duration: 0.45,
                 ease: [0.16, 1, 0.3, 1],
-                delay: 0.18 + idx * 0.08,
+                delay: 0.14 + idx * 0.07,
               }}
               className="relative rounded-[26px] sm:rounded-[30px] border border-[#ddd1bc]/85 dark:border-white/14 bg-[#fcfaf4] dark:bg-[#28201b] shadow-[0_22px_50px_-20px_rgba(72,44,18,0.22)] overflow-hidden"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 {/* Left Content Column */}
                 <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
-                  {/* Small rounded-square icon + clean unboxed kicker */}
                   <div className="flex items-center gap-3.5">
                     <span
                       className="inline-flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl font-display text-xl font-black text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_10px_-3px_rgba(0,0,0,0.3)]"
@@ -374,9 +259,9 @@ export const DoorRoomShowcase: React.FC<DoorRoomShowcaseProps> = ({
                     </span>
                   </div>
 
-                  <h3 className="mt-6 font-display text-3xl sm:text-[2.65rem] font-black tracking-[-0.028em] text-[var(--ink)] leading-[1.06]">
+                  <h2 className="mt-6 font-display text-3xl sm:text-[2.65rem] font-black tracking-[-0.028em] text-[var(--ink)] leading-[1.06]">
                     {project.title}
-                  </h3>
+                  </h2>
 
                   <p className="mt-2 text-sm sm:text-[15.5px] font-medium text-[var(--ink-soft)]">
                     {project.subtitle}
@@ -403,7 +288,7 @@ export const DoorRoomShowcase: React.FC<DoorRoomShowcaseProps> = ({
                   </div>
                 </div>
 
-                {/* Right Peeking Device / Browser Mockup Column */}
+                {/* Right Peeking Device Mockup Column */}
                 <div className="lg:col-span-5 relative flex items-end justify-center lg:justify-end">
                   <ProjectDeviceMockup project={project} onPlayGame={onPlayGame} />
                 </div>
@@ -416,13 +301,13 @@ export const DoorRoomShowcase: React.FC<DoorRoomShowcaseProps> = ({
       {/* Bottom Corner LEGO Brick Stacks */}
       <CornerBricks position="fixed" />
 
-      {/* Bottom-left Floating White Pill Back Button matching Screenshot */}
+      {/* Bottom-left Floating White Pill Back Button */}
       <motion.button
         type="button"
         onClick={onBack}
-        initial={{ opacity: 0, y: 14 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.25, duration: 0.3 }}
+        transition={{ delay: 0.2, duration: 0.3 }}
         className="fixed bottom-5 left-5 sm:bottom-6 sm:left-6 z-40 inline-flex items-center gap-2 rounded-full border border-[var(--surface-border)] bg-[var(--surface)] px-5 py-2.5 font-display text-sm font-bold text-[var(--ink)] shadow-[0_10px_24px_-6px_rgba(45,25,10,0.28)] hover:-translate-y-0.5 hover:border-[#D91E18]/50 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D91E18]"
       >
         <ArrowLeft className="h-4 w-4" strokeWidth={2.5} />

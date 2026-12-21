@@ -1,46 +1,36 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { DOORS_DATA, type DoorCategory, type DoorId } from "../data/portfolioData";
+import { DOORS_DATA, type DoorId } from "../data/portfolioData";
 import { YellowBrickBurst } from "./BrickWord";
 import { CornerBricks } from "./CornerBricks";
-import { DoorRoomShowcase } from "./DoorRoomShowcase";
 
 interface ProjectDoorsSectionProps {
-  onPlayGame: () => void;
+  onEnterDoor: (id: DoorId) => void;
 }
 
 export const ProjectDoorsSection: React.FC<ProjectDoorsSectionProps> = ({
-  onPlayGame,
+  onEnterDoor,
 }) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const doorRefs = useRef<Partial<Record<DoorId, HTMLButtonElement | null>>>({});
-  const timeoutsRef = useRef<number[]>([]);
-
-  const clearTimers = useCallback(() => {
-    timeoutsRef.current.forEach((id) => window.clearTimeout(id));
-    timeoutsRef.current = [];
-  }, []);
-
-  const schedule = useCallback((fn: () => void, ms: number) => {
-    const id = window.setTimeout(fn, ms);
-    timeoutsRef.current.push(id);
-    return id;
-  }, []);
-
-  useEffect(() => clearTimers, [clearTimers]);
+  const timerRef = useRef<number | null>(null);
 
   const [hoveredDoor, setHoveredDoor] = useState<DoorId | null>(null);
-  const [phase, setPhase] = useState<"idle" | "zooming" | "open">("idle");
-  const [activeDoorId, setActiveDoorId] = useState<DoorId | null>(null);
+  const [openingDoor, setOpeningDoor] = useState<DoorId | null>(null);
   const [zoomOrigin, setZoomOrigin] = useState<string>("50% 50%");
 
-  const activeDoor: DoorCategory | undefined = DOORS_DATA.find(
-    (d) => d.id === activeDoorId
-  );
+  const clearTimer = useCallback(() => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearTimer, [clearTimer]);
 
   const handleOpenDoor = (id: DoorId) => {
-    if (phase !== "idle") return;
-    clearTimers();
+    if (openingDoor !== null) return;
+    clearTimer();
 
     // Lock zoom origin right onto the clicked doorway opening center
     const stageEl = stageRef.current;
@@ -55,27 +45,16 @@ export const ProjectDoorsSection: React.FC<ProjectDoorsSectionProps> = ({
       setZoomOrigin("50% 50%");
     }
 
-    setActiveDoorId(id);
-    setPhase("zooming");
+    setOpeningDoor(id);
 
-    // Launch full-screen room showcase right as the camera flies through the open doorway
-    schedule(() => {
-      setPhase("open");
-    }, 540);
+    // After the handle turns, door swings open, and camera zooms smoothly into the doorway,
+    // navigate cleanly to the separate dedicated room page in App.tsx.
+    timerRef.current = window.setTimeout(() => {
+      onEnterDoor(id);
+    }, 620);
   };
 
-  const handleBackToDoors = useCallback(() => {
-    clearTimers();
-    setPhase("zooming");
-    schedule(() => {
-      setPhase("idle");
-      schedule(() => {
-        setActiveDoorId(null);
-      }, 320);
-    }, 240);
-  }, [clearTimers, schedule]);
-
-  const isZoomed = phase === "zooming" || phase === "open";
+  const isZooming = openingDoor !== null;
 
   return (
     <section
@@ -85,10 +64,10 @@ export const ProjectDoorsSection: React.FC<ProjectDoorsSectionProps> = ({
       {/* Headline block */}
       <motion.div
         animate={{
-          opacity: isZoomed ? 0 : 1,
-          y: isZoomed ? -28 : 0,
+          opacity: isZooming ? 0 : 1,
+          y: isZooming ? -24 : 0,
         }}
-        transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-20 mx-auto w-full max-w-[1180px] px-4 sm:px-8 lg:px-10 text-center"
       >
         <div className="inline-flex items-center justify-center gap-3 sm:gap-5">
@@ -110,12 +89,11 @@ export const ProjectDoorsSection: React.FC<ProjectDoorsSectionProps> = ({
       <motion.div
         ref={stageRef}
         animate={{
-          scale: isZoomed ? 4.1 : 1,
-          opacity: phase === "open" ? 0 : 1,
+          scale: isZooming ? 3.8 : 1,
         }}
         transition={{
-          duration: phase === "zooming" ? 0.64 : 0.46,
-          ease: [0.22, 1, 0.36, 1],
+          duration: 0.62,
+          ease: [0.28, 0.08, 0.22, 1],
         }}
         style={{ transformOrigin: zoomOrigin }}
         className="relative z-20 mt-10 sm:mt-14 w-full will-change-transform"
@@ -130,8 +108,8 @@ export const ProjectDoorsSection: React.FC<ProjectDoorsSectionProps> = ({
         <div className="relative z-10 mx-auto max-w-[500px] px-4 sm:px-8 lg:px-10">
           <div className="grid grid-cols-2 gap-6 sm:gap-10 md:gap-12 items-end justify-items-center">
             {DOORS_DATA.map((door) => {
-              const isOpen = activeDoorId === door.id && isZoomed;
-              const isHovered = hoveredDoor === door.id && phase === "idle";
+              const isOpen = openingDoor === door.id;
+              const isHovered = hoveredDoor === door.id && !isZooming;
 
               return (
                 <button
@@ -140,13 +118,14 @@ export const ProjectDoorsSection: React.FC<ProjectDoorsSectionProps> = ({
                     doorRefs.current[door.id] = el;
                   }}
                   type="button"
+                  disabled={isZooming}
                   onClick={() => handleOpenDoor(door.id)}
                   onMouseEnter={() => setHoveredDoor(door.id)}
                   onMouseLeave={() => setHoveredDoor(null)}
                   onFocus={() => setHoveredDoor(door.id)}
                   onBlur={() => setHoveredDoor(null)}
-                  aria-label={`Open ${door.fullTitle} door`}
-                  className="group relative w-full max-w-[178px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D91E18] focus-visible:ring-offset-4 rounded-t-full"
+                  aria-label={`Open ${door.fullTitle} page`}
+                  className="group relative w-full max-w-[178px] cursor-pointer disabled:cursor-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D91E18] focus-visible:ring-offset-4 rounded-t-full"
                 >
                   {/* Smooth White Arched Frame (no studs/bulbs) */}
                   <div className="relative p-[11px] sm:p-[13px] pb-0 rounded-t-[999px] bg-gradient-to-b from-[#fffdf9] via-[#f4ebda] to-[#dfd1b7] dark:from-[#f0e5d2] dark:via-[#dfd1ba] dark:to-[#c2b195] shadow-[0_14px_26px_-8px_rgba(55,32,12,0.34),inset_0_2px_2px_rgba(255,255,255,0.92)]">
@@ -174,28 +153,25 @@ export const ProjectDoorsSection: React.FC<ProjectDoorsSectionProps> = ({
                       style={{
                         perspective: "1000px",
                         background: isOpen
-                          ? "radial-gradient(circle at 50% 50%, #fffdf7 0%, #fbf6ea 65%, #eedfbc 100%)"
+                          ? "radial-gradient(circle at 50% 50%, #fffdf7 0%, #fbf6ea 70%, #eedfbc 100%)"
                           : `radial-gradient(circle at 55% 48%, #fff6dc 0%, ${door.glowColor} 46%, #1c1310 95%)`,
                       }}
                     >
-                      {/* Warm cream portal light inside the opened door */}
+                      {/* Warm cream doorway interior light */}
                       <motion.div
                         animate={{ opacity: isOpen ? 1 : 0.25 }}
-                        transition={{ duration: 0.3 }}
-                        className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center"
-                      >
-                        <span className="font-mono-num text-[10px] font-bold tracking-[0.1em] text-[#21120E]/75">
-                          ENTER
-                        </span>
-                      </motion.div>
+                        transition={{ duration: 0.28 }}
+                        className="absolute inset-0 bg-[var(--wall-bg)]/85"
+                        aria-hidden="true"
+                      />
 
                       {/* 3D Swinging Fluted Vertical-Plank Door Leaf */}
                       <motion.div
                         animate={{
-                          rotateY: isOpen ? -92 : isHovered ? -18 : 0,
+                          rotateY: isOpen ? -95 : isHovered ? -18 : 0,
                         }}
                         transition={{
-                          duration: isOpen ? 0.46 : 0.28,
+                          duration: isOpen ? 0.44 : 0.28,
                           ease: [0.22, 1, 0.36, 1],
                         }}
                         style={{
@@ -264,29 +240,15 @@ export const ProjectDoorsSection: React.FC<ProjectDoorsSectionProps> = ({
 
       <CornerBricks position="section" />
 
-      {/* Warm cream flash portal bridge during peak camera fly-through */}
+      {/* Smooth cream doorway veil right at the climax of zoom-in before page swap */}
       <AnimatePresence>
-        {phase === "zooming" && (
+        {isZooming && (
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.92 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.36 }}
-            className="fixed inset-0 z-40 pointer-events-none bg-[var(--wall-bg)]"
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Full-Screen Room Showcase Page (exact attached layout) */}
-      <AnimatePresence>
-        {phase === "open" && activeDoor && (
-          <DoorRoomShowcase
-            door={activeDoor}
-            onBack={handleBackToDoors}
-            onPlayGame={() => {
-              handleBackToDoors();
-              schedule(onPlayGame, 220);
-            }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.36, delay: 0.24, ease: "easeIn" }}
+            className="fixed inset-0 z-50 pointer-events-none bg-[var(--wall-bg)]"
+            aria-hidden="true"
           />
         )}
       </AnimatePresence>
