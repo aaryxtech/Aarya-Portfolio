@@ -1,0 +1,6 @@
+{
+  "name": "Aarya — AI Developer & Creative Builder Portfolio",
+  "description": "Interactive LEGO-brick inspired portfolio of Aarya Raj, featuring 3D voxel typography, an animated journey timeline, 3D swinging project doors, a playable mini-game, and a contact studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

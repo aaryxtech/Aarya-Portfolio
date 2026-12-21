@@ -1,0 +1,272 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --wall-bg: #fbf6ea;
+    --wall-grid: rgba(214, 196, 162, 0.36);
+    --wall-stud-hi: rgba(255, 255, 255, 0.92);
+    --wall-stud-sh: rgba(188, 166, 128, 0.32);
+    --ink: #21120e;
+    --ink-muted: #5a4238;
+    --ink-soft: #856b5e;
+    --surface: #fffdf7;
+    --surface-border: rgba(190, 170, 138, 0.55);
+    --brick-red: #d91e18;
+    --brick-red-mid: #be1414;
+    --brick-red-dark: #8c0c0c;
+  }
+
+  .dark {
+    --wall-bg: #1e1714;
+    --wall-grid: rgba(255, 232, 198, 0.08);
+    --wall-stud-hi: rgba(255, 224, 180, 0.14);
+    --wall-stud-sh: rgba(0, 0, 0, 0.55);
+    --ink: #fbf2e1;
+    --ink-muted: #d9c7b2;
+    --ink-soft: #a9927c;
+    --surface: #2b211c;
+    --surface-border: rgba(255, 222, 182, 0.16);
+    --brick-red: #e52822;
+    --brick-red-mid: #c31818;
+    --brick-red-dark: #7d0b0b;
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: var(--wall-bg);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--wall-bg);
+    color: var(--ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp seamless embossed LEGO baseplate wall matching reference screenshots */
+.brick-wall {
+  position: relative;
+  background-color: var(--wall-bg);
+  background-image:
+    linear-gradient(to right, var(--wall-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--wall-grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Embossed scattered plate stud tile layer */
+.brick-wall-studs {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='336' height='336' viewBox='0 0 336 336'%3E%3Cg fill='none'%3E%3Crect x='2' y='2' width='52' height='52' rx='3' stroke='%23e2d3b8' stroke-opacity='0.45'/%3E%3Ccircle cx='28' cy='28' r='16' fill='%23fbf5e8' fill-opacity='0.85' stroke='%23dfcfb2' stroke-opacity='0.5' stroke-width='1.5'/%3E%3Ccircle cx='28' cy='31' r='16' fill='none' stroke='%23c8b28e' stroke-opacity='0.28' stroke-width='2'/%3E%3Ccircle cx='28' cy='25' r='14' fill='none' stroke='%23ffffff' stroke-opacity='0.75' stroke-width='1.2'/%3E%3Ccircle cx='140' cy='84' r='16' fill='%23fbf5e8' fill-opacity='0.85' stroke='%23dfcfb2' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Ccircle cx='140' cy='87' r='16' fill='none' stroke='%23c8b28e' stroke-opacity='0.24' stroke-width='2'/%3E%3Ccircle cx='140' cy='81' r='14' fill='none' stroke='%23ffffff' stroke-opacity='0.75' stroke-width='1.2'/%3E%3Crect x='170' y='170' width='52' height='52' rx='3' stroke='%23e2d3b8' stroke-opacity='0.4'/%3E%3Ccircle cx='196' cy='196' r='16' fill='%23fbf5e8' fill-opacity='0.85' stroke='%23dfcfb2' stroke-opacity='0.5' stroke-width='1.5'/%3E%3Ccircle cx='196' cy='199' r='16' fill='none' stroke='%23c8b28e' stroke-opacity='0.26' stroke-width='2'/%3E%3Ccircle cx='252' cy='28' r='16' fill='%23fbf5e8' fill-opacity='0.8' stroke='%23dfcfb2' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Ccircle cx='252' cy='31' r='16' fill='none' stroke='%23c8b28e' stroke-opacity='0.25' stroke-width='2'/%3E%3Ccircle cx='84' cy='252' r='16' fill='%23fbf5e8' fill-opacity='0.85' stroke='%23dfcfb2' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Ccircle cx='84' cy='255' r='16' fill='none' stroke='%23c8b28e' stroke-opacity='0.25' stroke-width='2'/%3E%3Ccircle cx='308' cy='140' r='16' fill='%23fbf5e8' fill-opacity='0.8' stroke='%23dfcfb2' stroke-opacity='0.4' stroke-width='1.5'/%3E%3Ccircle cx='308' cy='143' r='16' fill='none' stroke='%23c8b28e' stroke-opacity='0.22' stroke-width='2'/%3E%3Ccircle cx='308' cy='308' r='16' fill='%23fbf5e8' fill-opacity='0.8' stroke='%23dfcfb2' stroke-opacity='0.4' stroke-width='1.5'/%3E%3Ccircle cx='308' cy='311' r='16' fill='none' stroke='%23c8b28e' stroke-opacity='0.22' stroke-width='2'/%3E%3Ccircle cx='28' cy='196' r='16' fill='%23fbf5e8' fill-opacity='0.8' stroke='%23dfcfb2' stroke-opacity='0.42' stroke-width='1.5'/%3E%3Ccircle cx='28' cy='199' r='16' fill='none' stroke='%23c8b28e' stroke-opacity='0.22' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 336px 336px;
+}
+
+.dark .brick-wall-studs {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='336' height='336' viewBox='0 0 336 336'%3E%3Cg fill='none'%3E%3Crect x='2' y='2' width='52' height='52' rx='3' stroke='%23ffe6c8' stroke-opacity='0.08'/%3E%3Ccircle cx='28' cy='28' r='16' fill='%23281f1a' fill-opacity='0.6' stroke='%23ffdfc0' stroke-opacity='0.12' stroke-width='1.5'/%3E%3Ccircle cx='28' cy='31' r='16' fill='none' stroke='%23000000' stroke-opacity='0.5' stroke-width='2'/%3E%3Ccircle cx='140' cy='84' r='16' fill='%23281f1a' fill-opacity='0.55' stroke='%23ffdfc0' stroke-opacity='0.1' stroke-width='1.5'/%3E%3Ccircle cx='140' cy='87' r='16' fill='none' stroke='%23000000' stroke-opacity='0.45' stroke-width='2'/%3E%3Crect x='170' y='170' width='52' height='52' rx='3' stroke='%23ffe6c8' stroke-opacity='0.08'/%3E%3Ccircle cx='196' cy='196' r='16' fill='%23281f1a' fill-opacity='0.6' stroke='%23ffdfc0' stroke-opacity='0.12' stroke-width='1.5'/%3E%3Ccircle cx='252' cy='28' r='16' fill='%23281f1a' fill-opacity='0.55' stroke='%23ffdfc0' stroke-opacity='0.1' stroke-width='1.5'/%3E%3Ccircle cx='84' cy='252' r='16' fill='%23281f1a' fill-opacity='0.55' stroke='%23ffdfc0' stroke-opacity='0.1' stroke-width='1.5'/%3E%3Ccircle cx='308' cy='140' r='16' fill='%23281f1a' fill-opacity='0.55' stroke='%23ffdfc0' stroke-opacity='0.1' stroke-width='1.5'/%3E%3Ccircle cx='308' cy='308' r='16' fill='%23281f1a' fill-opacity='0.55' stroke='%23ffdfc0' stroke-opacity='0.1' stroke-width='1.5'/%3E%3Ccircle cx='28' cy='196' r='16' fill='%23281f1a' fill-opacity='0.55' stroke='%23ffdfc0' stroke-opacity='0.1' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Warm evening spotlight overlay when the pull-cord lamp is switched on */
+.lamp-glow {
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 8%,
+    rgba(255, 206, 128, 0.22) 0%,
+    rgba(255, 174, 88, 0.08) 45%,
+    rgba(18, 12, 9, 0.35) 100%
+  );
+}
+
+/* Tactile glossy 3D red LEGO pill CTA */
+.brick-cta {
+  background: linear-gradient(180deg, #dc261d 0%, #b91313 58%, #9b0c0c 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -3px 2px rgba(90, 5, 5, 0.45),
+    0 5px 0 #7b0a0a,
+    0 12px 22px -6px rgba(120, 12, 12, 0.42);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.16s ease;
+}
+
+.brick-cta:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -3px 2px rgba(90, 5, 5, 0.4),
+    0 7px 0 #7b0a0a,
+    0 16px 26px -6px rgba(120, 12, 12, 0.48);
+}
+
+.brick-cta:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.2),
+    inset 0 -2px 2px rgba(90, 5, 5, 0.45),
+    0 2px 0 #7b0a0a,
+    0 6px 12px -4px rgba(120, 12, 12, 0.38);
+}
+
+/* Raised cream circular disc for Hero stat icons */
+.stud-disc {
+  background: linear-gradient(145deg, #fffdf8 0%, #f5ecdb 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 3px rgba(188, 165, 126, 0.35),
+    0 8px 18px -6px rgba(120, 86, 48, 0.22),
+    0 2px 4px rgba(120, 86, 48, 0.1);
+}
+
+.dark .stud-disc {
+  background: linear-gradient(145deg, #372a23 0%, #261c17 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 224, 180, 0.16),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.48),
+    0 8px 18px -6px rgba(0, 0, 0, 0.55);
+}
+
+/* Small red 3D square logo brick with 'A' */
+.logo-brick {
+  background: linear-gradient(160deg, #e52820 0%, #b71010 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -2px 2px rgba(80, 4, 4, 0.45),
+    0 3px 0 #7e0808,
+    0 6px 12px -2px rgba(130, 12, 12, 0.35);
+}
+
+/* Masking tape strips on Polaroid */
+.masking-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(218, 198, 164, 0.78) 0%,
+    rgba(232, 214, 184, 0.88) 50%,
+    rgba(212, 190, 155, 0.78) 100%
+  );
+  box-shadow:
+    0 2px 5px rgba(80, 56, 30, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* True 3D perspective cream studded LEGO baseplate floor grid */
+.door-floor-grid {
+  background-color: #f3ead6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%23f2e8d3' stroke='%23d3c2a4' stroke-width='0.9'/%3E%3Ccircle cx='18' cy='21' r='10.5' fill='%23c8b698' fill-opacity='0.7'/%3E%3Ccircle cx='18' cy='17' r='10.2' fill='%23fffcf4' stroke='%23d5c5a7' stroke-width='1'/%3E%3Cellipse cx='16' cy='14' rx='5.2' ry='2.6' fill='%23ffffff' fill-opacity='0.9'/%3E%3C/svg%3E");
+  background-size: 36px 36px;
+}
+
+.dark .door-floor-grid {
+  background-color: #251c17;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%23251c17' stroke='%23ffffff' stroke-opacity='0.1' stroke-width='0.9'/%3E%3Ccircle cx='18' cy='21' r='10.5' fill='%230c0705' fill-opacity='0.8'/%3E%3Ccircle cx='18' cy='17' r='10.2' fill='%23332720' stroke='%23ffffff' stroke-opacity='0.15' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 36px 36px;
+}
+
+/* Dense crisp vertical fluted grooves for the 4 arched project doors */
+.door-flutes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.09) 0px,
+    rgba(255, 255, 255, 0.09) 1.5px,
+    rgba(0, 0, 0, 0.22) 1.5px,
+    rgba(0, 0, 0, 0.16) 3px,
+    transparent 3px,
+    transparent 6.5px
+  );
+}
+
+/* Brass bevel nameplate */
+.brass-plate {
+  background: linear-gradient(180deg, #f3e0aa 0%, #dfc27c 52%, #c9a659 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 2px rgba(102, 72, 22, 0.35),
+    0 5px 10px rgba(0, 0, 0, 0.32),
+    0 2px 0 #9f7c34;
+}
+
+/* Contact form tactile inset inputs */
+.brick-input {
+  background-color: var(--surface);
+  border: 1.5px solid var(--surface-border);
+  color: var(--ink);
+  box-shadow: inset 0 2px 4px rgba(120, 92, 56, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+
+.brick-input:focus {
+  outline: none;
+  border-color: #d91e18;
+  box-shadow:
+    0 0 0 3px rgba(217, 30, 24, 0.16),
+    inset 0 2px 4px rgba(120, 92, 56, 0.04);
+}
+
+.brick-input::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.78;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--wall-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbb692;
+  border-radius: 9999px;
+  border: 2px solid var(--wall-bg);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #534036;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b91c1c;
+}
+
+/* Subtle swaying animation for the hanging wooden pull cord */
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+.cord-sway {
+  transform-origin: top center;
+  animation: gentleSway 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cord-sway {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
