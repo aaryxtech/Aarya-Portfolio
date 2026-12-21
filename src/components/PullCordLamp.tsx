@@ -45,7 +45,7 @@ export const PullCordLamp: React.FC<PullCordLampProps> = ({ isDark, onToggle }) 
 
   return (
     <div
-      className="fixed top-0 right-3 sm:right-5 md:right-7 lg:right-9 z-40 select-none pointer-events-none"
+      className="fixed top-0 right-3 sm:right-5 md:right-7 lg:right-9 z-[60] select-none pointer-events-none"
       aria-live="polite"
     >
       <div className="cord-sway">

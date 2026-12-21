@@ -186,7 +186,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   15 PROJECTS
                 </div>
                 <p className="text-sm font-medium text-[var(--ink-muted)] mt-1">
-                  shipped and in use
+                  shipped
                 </p>
               </div>
             </button>
@@ -205,7 +205,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   1 GAME
                 </div>
                 <p className="text-sm font-medium text-[var(--ink-muted)] mt-1">
-                  running today — click to play
+                  running today
                 </p>
               </div>
             </button>
