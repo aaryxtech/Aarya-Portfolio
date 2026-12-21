@@ -218,8 +218,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     description:
       "An AI-powered road safety project focused on applying intelligent technology to real-world road safety challenges.",
     year: "2026",
-    url: "https://roadguardai.vercel.app",
-    hostLabel: "roadguardai.vercel.app",
+    url: "https://roadguardaii.vercel.app",
+    hostLabel: "roadguardaii.vercel.app",
     accent: "#9e241b",
     surfaceTint: "#f8f0ef",
     iconLabel: "R",
@@ -250,8 +250,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     description:
       "A digital platform focused on global opportunities and educational exploration.",
     year: "2026",
-    url: "https://thegloabalpath.vercel.app",
-    hostLabel: "thegloabalpath.vercel.app",
+    url: "https://theglobalpath.vercel.app",
+    hostLabel: "theglobalpath.vercel.app",
     accent: "#1f4e5f",
     surfaceTint: "#edf3f5",
     iconLabel: "G",
