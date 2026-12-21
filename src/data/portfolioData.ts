@@ -18,21 +18,44 @@ export interface JourneyItem {
   };
 }
 
+export type ProjectFilterId =
+  | "all"
+  | "ai"
+  | "software"
+  | "bioinformatics"
+  | "simulation";
+
+export const PROJECT_FILTERS: { id: ProjectFilterId; label: string }[] = [
+  { id: "all", label: "All Projects" },
+  { id: "ai", label: "AI & Intelligent Applications" },
+  { id: "software", label: "Software & Web Development" },
+  { id: "bioinformatics", label: "Bioinformatics & Scientific Technology" },
+  { id: "simulation", label: "Simulation & Language Technology" },
+];
+
 export interface ProjectItem {
   id: string;
+  index: string;
   title: string;
-  subtitle: string;
-  kicker: string;
+  category: string;
+  group: Exclude<ProjectFilterId, "all">;
+  description: string;
   year: string;
-  type: string;
-  summary: string;
-  highlights: string[];
-  stack: string[];
+  url?: string;
+  hostLabel?: string;
   accent: string;
+  surfaceTint: string;
   iconLabel: string;
-  mockup: "ai-study" | "web-estate" | "folio" | "windwards" | "brick-stack";
-  isGame?: boolean;
-  liveLabel?: string;
+}
+
+export interface FeaturedGameItem {
+  id: string;
+  title: string;
+  category: string;
+  year: string;
+  description: string;
+  url: string;
+  hostLabel: string;
 }
 
 export interface DoorCategory {
@@ -45,7 +68,6 @@ export interface DoorCategory {
   doorShade: string;
   glowColor: string;
   tagline: string;
-  projects: ProjectItem[];
 }
 
 export const NAV_ITEMS: { id: SectionId; label: string }[] = [
@@ -125,6 +147,250 @@ export const JOURNEY_ITEMS: JourneyItem[] = [
   },
 ];
 
+export const PROJECTS_DATA: ProjectItem[] = [
+  // A. AI & Intelligent Applications
+  {
+    id: "ascenvo-ai",
+    index: "01",
+    title: "Ascenvo AI",
+    category: "AI Assistant / AI Application Development",
+    group: "ai",
+    description:
+      "An AI-powered assistant designed to provide intelligent conversations and multiple AI capabilities.",
+    year: "2026",
+    url: "https://ascenvoai.vercel.app",
+    hostLabel: "ascenvoai.vercel.app",
+    accent: "#203F6E",
+    surfaceTint: "#eef2f7",
+    iconLabel: "A",
+  },
+  {
+    id: "sensyx",
+    index: "02",
+    title: "Sensyx",
+    category: "AI for Accessibility",
+    group: "ai",
+    description:
+      "An accessibility-focused technology project exploring ways to make digital content more accessible.",
+    year: "2026",
+    url: "https://sensyx.vercel.app",
+    hostLabel: "sensyx.vercel.app",
+    accent: "#2f4f6f",
+    surfaceTint: "#f0f3f6",
+    iconLabel: "S",
+  },
+  {
+    id: "sonnixx",
+    index: "03",
+    title: "Sonnixx",
+    category: "AI / Software Application",
+    group: "ai",
+    description:
+      "An independent technology project focused on digital product development.",
+    year: "2026",
+    url: "https://sonnixx.vercel.app",
+    hostLabel: "sonnixx.vercel.app",
+    accent: "#5e2a3c",
+    surfaceTint: "#f6f0f2",
+    iconLabel: "S",
+  },
+  {
+    id: "documinds",
+    index: "04",
+    title: "Documinds",
+    category: "AI / Document Technology",
+    group: "ai",
+    description:
+      "A document-focused technology project designed around intelligent document workflows.",
+    year: "2026",
+    url: "https://documinds.vercel.app",
+    hostLabel: "documinds.vercel.app",
+    accent: "#3d3b4e",
+    surfaceTint: "#f2f1f5",
+    iconLabel: "D",
+  },
+  {
+    id: "roadguard-ai",
+    index: "05",
+    title: "RoadGuard AI",
+    category: "AI for Road Safety / Applied AI",
+    group: "ai",
+    description:
+      "An AI-powered road safety project focused on applying intelligent technology to real-world road safety challenges.",
+    year: "2026",
+    url: "https://roadguardai.vercel.app",
+    hostLabel: "roadguardai.vercel.app",
+    accent: "#9e241b",
+    surfaceTint: "#f8f0ef",
+    iconLabel: "R",
+  },
+
+  // B. Software & Web Development
+  {
+    id: "tools-base",
+    index: "06",
+    title: "Tools Base",
+    category: "Developer Tools / Productivity",
+    group: "software",
+    description:
+      "A platform bringing useful digital tools together in one place.",
+    year: "2026",
+    accent: "#4f463c",
+    surfaceTint: "#f4f1ec",
+    iconLabel: "T",
+  },
+  {
+    id: "the-global-path",
+    index: "07",
+    title: "The Global Path",
+    category: "Web Development / Global Opportunities",
+    group: "software",
+    description:
+      "A digital platform focused on global opportunities and educational exploration.",
+    year: "2026",
+    url: "https://thegloabalpath.vercel.app",
+    hostLabel: "thegloabalpath.vercel.app",
+    accent: "#1f4e5f",
+    surfaceTint: "#edf3f5",
+    iconLabel: "G",
+  },
+  {
+    id: "universal-expense-tracker",
+    index: "08",
+    title: "Universal Expense Tracker",
+    category: "FinTech / Web Application",
+    group: "software",
+    description:
+      "An expense-tracking application designed to help users organise and monitor their expenses.",
+    year: "2026",
+    url: "https://universalexpensetracker.vercel.app",
+    hostLabel: "universalexpensetracker.vercel.app",
+    accent: "#29529f",
+    surfaceTint: "#eef2f8",
+    iconLabel: "U",
+  },
+  {
+    id: "global-diplomatic-summit",
+    index: "09",
+    title: "Global Diplomatic Summit",
+    category: "Web Development / Diplomacy Technology",
+    group: "software",
+    description:
+      "A digital platform centred around international diplomacy and summit-related experiences.",
+    year: "2026",
+    url: "https://globaldiplomaticsummit.vercel.app",
+    hostLabel: "globaldiplomaticsummit.vercel.app",
+    accent: "#6e4e2a",
+    surfaceTint: "#f6f2ed",
+    iconLabel: "G",
+  },
+  {
+    id: "find-my-stuff",
+    index: "10",
+    title: "Find My Stuff",
+    category: "Full-Stack Development / Utility Application",
+    group: "software",
+    description:
+      "A lost-and-found platform designed to help people report and locate misplaced belongings.",
+    year: "2026",
+    url: "https://findmystuffapp.base44.app",
+    hostLabel: "findmystuffapp.base44.app",
+    accent: "#5a4238",
+    surfaceTint: "#f5f1ee",
+    iconLabel: "F",
+  },
+
+  // C. Bioinformatics & Scientific Technology
+  {
+    id: "helix-lab",
+    index: "11",
+    title: "Helix Lab",
+    category: "Bioinformatics",
+    group: "bioinformatics",
+    description:
+      "A biological sequence analysis platform focused on DNA and protein sequences and mutation exploration.",
+    year: "2026",
+    url: "https://helixlab.vercel.app",
+    hostLabel: "helixlab.vercel.app",
+    accent: "#245946",
+    surfaceTint: "#eef4f1",
+    iconLabel: "H",
+  },
+  {
+    id: "helix-lab-project",
+    index: "12",
+    title: "Helix Lab Project",
+    category: "Bioinformatics / Scientific Software",
+    group: "bioinformatics",
+    description:
+      "A scientific software project exploring biological data and sequence-related functionality.",
+    year: "2026",
+    url: "https://helixlabproject.vercel.app",
+    hostLabel: "helixlabproject.vercel.app",
+    accent: "#35664e",
+    surfaceTint: "#eff4f1",
+    iconLabel: "H",
+  },
+  {
+    id: "biolens-v1",
+    index: "13",
+    title: "BioLens V1",
+    category: "Bioinformatics / Biological Data",
+    group: "bioinformatics",
+    description:
+      "A biological data exploration project focused on real biological information and AI-assisted explanations.",
+    year: "2026",
+    url: "https://biolensv1.vercel.app",
+    hostLabel: "biolensv1.vercel.app",
+    accent: "#1e504b",
+    surfaceTint: "#edf3f2",
+    iconLabel: "B",
+  },
+
+  // D. Simulation & Language Technology
+  {
+    id: "mission-18",
+    index: "14",
+    title: "Mission 18 – Pack the Supply Pod",
+    category: "Simulation / Interactive Application",
+    group: "simulation",
+    description:
+      "An interactive Mars mission resource-management simulation involving supply planning and mission constraints.",
+    year: "2026",
+    url: "https://mission18.base44.app",
+    hostLabel: "mission18.base44.app",
+    accent: "#8f3f24",
+    surfaceTint: "#f7f1ee",
+    iconLabel: "M",
+  },
+  {
+    id: "linguaxx",
+    index: "15",
+    title: "Linguaxx",
+    category: "Language Technology / Web Application",
+    group: "simulation",
+    description:
+      "A language-focused digital product exploring technology-assisted language experiences.",
+    year: "2026",
+    url: "https://linguaxx.vercel.app",
+    hostLabel: "linguaxx.vercel.app",
+    accent: "#4c3b63",
+    surfaceTint: "#f3f0f6",
+    iconLabel: "L",
+  },
+];
+
+export const FEATURED_GAME: FeaturedGameItem = {
+  id: "windwards",
+  title: "WINDWARDS",
+  category: "Browser Game",
+  year: "December 2026",
+  description:
+    "A browser-based game experiment created in December 2026, representing another step in my journey of exploring interactive experiences and game development.",
+  url: "https://windwards.vercel.app",
+  hostLabel: "windwards.vercel.app",
+};
+
 export const DOORS_DATA: DoorCategory[] = [
   {
     id: "web",
@@ -132,119 +398,24 @@ export const DOORS_DATA: DoorCategory[] = [
     labelLine2: "DEVELOPER",
     fullTitle: "AI & Full-Stack Developer",
     roomIntro:
-      "AI tools and full-stack web apps, designed and built end to end: from the first architecture sketch and interface details to practical products built for real use.",
+      "From intelligent AI applications to software platforms and experimental technologies — a collection of ideas I've turned into real products.",
     doorColor: "#203F6E",
     doorShade: "#142A4B",
     glowColor: "rgba(116, 178, 255, 0.6)",
-    tagline: "AI tools, full-stack websites, and interactive web builds shipped for real users.",
-    projects: [
-      {
-        id: "biofold-notes",
-        title: "BioFold Study Lab",
-        subtitle: "Biology revision, organised with AI clarity",
-        kicker: "WEB APP · AI STUDY TOOL",
-        year: "2026",
-        type: "AI Web Tool",
-        summary:
-          "Dense PCB biology chapters are grouped into clean concept notes and quick recall cards. Jump between topics in seconds, track revision progress locally, and focus on what matters without clutter.",
-        highlights: [
-          "Clean zero-clutter reading view with instant topic jumps",
-          "Progress tracker stored locally across study sessions",
-        ],
-        stack: ["React", "Tailwind CSS", "TypeScript"],
-        accent: "#29529F",
-        iconLabel: "B",
-        mockup: "ai-study",
-      },
-      {
-        id: "pulse-estate",
-        title: "Crestline Residences",
-        subtitle: "Modern property showcase built end to end",
-        kicker: "FULL-STACK · WEB PLATFORM",
-        year: "2026",
-        type: "Client Website",
-        summary:
-          "Editorial property listing experience with structured floor-plan browsing, fast responsive framing, and a direct viewing inquiry flow built cleanly for desktop and mobile visitors.",
-        highlights: [
-          "Fast first paint with responsive image framing",
-          "Mobile-first inquiry flow and clear contact handoff",
-        ],
-        stack: ["React", "Vite", "Tailwind CSS"],
-        accent: "#1F5D4A",
-        iconLabel: "C",
-        mockup: "web-estate",
-      },
-      {
-        id: "aarya-brick-folio",
-        title: "Brick Portfolio v2",
-        subtitle: "Interactive 3D brick personal site",
-        kicker: "CREATIVE BUILD · FRONTEND",
-        year: "2026",
-        type: "Personal Build",
-        summary:
-          "Tactile cream baseplate portfolio featuring custom 3D voxel brick typography, interactive swinging doors with zoom-in transitions, and pull-cord studio evening lighting.",
-        highlights: [
-          "Custom voxel brick renderer with tactile hover depth",
-          "Evening lamp mode toggled via the hanging pull cord",
-        ],
-        stack: ["React", "Framer Motion", "SVG", "Tailwind v4"],
-        accent: "#C61515",
-        iconLabel: "A",
-        mockup: "folio",
-      },
-    ],
+    tagline:
+      "15 independent builds spanning AI applications, full-stack software, bioinformatics, and simulation.",
   },
   {
     id: "uiux",
     labelLine1: "GAME",
     labelLine2: "DEVELOPMENT",
-    fullTitle: "Game Development",
+    fullTitle: "Games & Interactive Experiments",
     roomIntro:
-      "Browser-based games and interactive builds, crafted independently: from responsive controls and tactile motion to simple experiences that feel fun right in your browser.",
+      "Small interactive experiences, experiments and games built through curiosity and creativity.",
     doorColor: "#6C8C63",
     doorShade: "#4B6444",
     glowColor: "rgba(182, 240, 166, 0.58)",
-    tagline: "Independent browser games and playful interactive experiments.",
-    projects: [
-      {
-        id: "windwards-game",
-        title: "WINDWARDS",
-        subtitle: "Independent browser-based game",
-        kicker: "BROWSER GAME · 2026",
-        year: "2026",
-        type: "Browser Game",
-        summary:
-          "One of my latest creations — a simple browser-based game that represents another step in my journey of designing, experimenting, and building interactive experiences independently.",
-        highlights: [
-          "Built as a lightweight browser-first experience",
-          "Part of an ongoing journey into game design and code",
-        ],
-        stack: ["Browser", "Web Tech"],
-        accent: "#3F6F4E",
-        iconLabel: "W",
-        mockup: "windwards",
-      },
-      {
-        id: "brick-stack-game",
-        title: "Brick Stack Studio",
-        subtitle: "Precision timing block-stacker",
-        kicker: "LIVE GAME · PLAYABLE",
-        year: "2025",
-        type: "Live Game",
-        summary:
-          "A fast reflex block-stacking game right in your browser. Drop each moving brick cleanly over the stack, chase perfect-snap combos, and beat your personal best stored locally.",
-        highlights: [
-          "Instant keyboard (Space) and touch tap controls",
-          "Smooth combo trim physics and perfect-drop feedback",
-        ],
-        stack: ["React", "TypeScript", "Web Audio", "Framer Motion"],
-        accent: "#D91E18",
-        iconLabel: "S",
-        mockup: "brick-stack",
-        isGame: true,
-        liveLabel: "Play now",
-      },
-    ],
+    tagline: "Featured browser game experiment — WINDWARDS.",
   },
 ];
 

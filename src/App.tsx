@@ -187,7 +187,6 @@ export default function App() {
               key={activeDoorData.id}
               door={activeDoorData}
               onBack={handleBackToDoors}
-              onPlayGame={() => setGameOpen(true)}
             />
           </AnimatePresence>
         ) : (
